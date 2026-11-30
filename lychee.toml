@@ -15,6 +15,10 @@ exclude = [
   "^https?://c2pa\\.org/manifest",
 ]
 
-# github.com sometimes answers 503 or 429 to CI runners for a few seconds: wait and try again.
-max_retries = 5
-retry_wait_time = 10
+# github.com answers 503 (and some sites 429) to bursts of requests from CI runners. Both mean "busy",
+# not "broken link", so they count as passing; a link that is really gone answers 404 and still fails.
+# (lychee 0.14 does not retry after a 5xx answer, so retry settings do not help with this.)
+accept = ["200..=299", "429", "503"]
+
+# Fewer requests at once, so hosts are less likely to throttle the run in the first place.
+max_concurrency = 8
