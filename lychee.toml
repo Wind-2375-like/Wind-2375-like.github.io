@@ -14,3 +14,7 @@ exclude = [
   # XML namespace URI inside an inline SVG (a reading note), not a link
   "^https?://c2pa\\.org/manifest",
 ]
+
+# github.com sometimes answers 503 or 429 to CI runners for a few seconds: wait and try again.
+max_retries = 5
+retry_wait_time = 10
