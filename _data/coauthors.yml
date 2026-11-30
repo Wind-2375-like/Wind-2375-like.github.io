@@ -57,11 +57,12 @@
 "chen":
   - firstname: ["Zeming"]
     url: https://eric11eca.github.io/
+  - firstname: ["Chios"]
+    url: https://github.com/Chios-C
 
 "wu":
   - firstname: ["Haotian"]
-    url: https://scholar.google.com/citations?user=18dzNuIAAAAJ&hl=en
-    papers: ["feng-etal-2026-tracking"] # a different Haotian Wu leads FURINA
+    url: https://haotian89.github.io/
 
 "bijoy":
   - firstname: ["Biddut Sarker", "Biddut"]
@@ -70,3 +71,43 @@
 "balasubramanian":
   - firstname: ["Niranjan"]
     url: https://www3.cs.stonybrook.edu/~niranjan/
+
+"zhang":
+  - firstname: ["Huajian"]
+    url: https://hjznlp.github.io/
+
+"yang":
+  - firstname: ["Haoyan"]
+    url: https://joyyang158.github.io/haoyan-yang/
+
+"xerri":
+  - firstname: ["Mario"]
+    url: https://maxerri.github.io/
+
+"park":
+  - firstname: ["Solha"]
+    url: https://solhapark.vercel.app/
+
+"kogilathota":
+  - firstname: ["Sai Akhil", "Sai"]
+    url: https://www.linkedin.com/in/saikogilathota/
+
+"jiang":
+  - firstname: ["Shufan"]
+    url: http://shufan.me/
+
+"lin":
+  - firstname: ["Hehai"]
+    url: https://linhh29.github.io/
+
+"zou":
+  - firstname: ["Heqing"]
+    url: https://scholar.google.com.sg/citations?hl=en&user=xhNRcc8AAAAJ
+
+"shu":
+  - firstname: ["Yao"]
+    url: https://yao.notion.site/
+
+"qin":
+  - firstname: ["Chengwei"]
+    url: https://qcwthu.github.io/

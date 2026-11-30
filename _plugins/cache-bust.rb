@@ -43,7 +43,10 @@ module Jekyll
         end
 
         def bust_css_cache(file_name)
-            CacheDigester.new(file_name: file_name, directory: 'assets/_sass').digest!
+            # The stylesheet is built from _sass, so its address changes whenever a file there does.
+            # (The theme pointed this at assets/_sass, which does not exist, so the address never
+            # changed and browsers kept showing an old stylesheet for up to ten minutes.)
+            CacheDigester.new(file_name: file_name, directory: '_sass').digest!
         end
     end
 end

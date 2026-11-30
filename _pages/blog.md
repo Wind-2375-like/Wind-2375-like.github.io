@@ -20,7 +20,7 @@ pagination:
 <div class="post">
 
 <header class="post-header blog-header">
-<h1 class="post-title">{{ page.title }} <span class="hint">scroll for more</span></h1>
+<h1 class="post-title">Blog <span class="hint">scroll for more</span></h1>
 {% if page.pagination.enabled %}
 {% include pagination.liquid %}
 {% endif %}

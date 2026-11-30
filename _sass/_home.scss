@@ -349,7 +349,7 @@ footer.sticky-bottom {
  * The footer sits at the bottom of the window on every page. Pages with `fit_screen: true` in
  * their front matter (Publications, Blog, CV) are exactly one window tall: the list scrolls inside
  * the page, in rows that divide its height evenly, so a row is never cut off at the bottom.
- * Scrolling settles on the start of a row. `--rows` is how many rows show at once.
+ * Scrolling settles on the start of a row. `--row-h` is the height of one row.
  * Phones and tablets keep the ordinary scrolling page.
  ******************************************************************************/
 
@@ -432,7 +432,10 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
 @supports (container-type: size) {
   @media (min-width: 992px) {
     body.fit-screen {
-      --rows: 3;
+      // The height of one row: the list's height divided by the number of rows shown at once.
+      // Written with a plain number: the production CSS minifier (jekyll-minifier) rewrites
+      // var(--name) inside calc() as "var( - - name)", which browsers reject.
+      --row-h: calc(100cqh / 3);
       height: 100vh;
       height: 100dvh;
 
@@ -486,7 +489,7 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
         display: flex;
         flex-direction: column;
         justify-content: center;
-        height: calc(100cqh / var(--rows));
+        height: var(--row-h);
         padding: 0.75rem 0;
         overflow: hidden;
         scroll-snap-align: start;
@@ -532,7 +535,7 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
       // Publications: each row is one paper. A row can grow when its abstract or BibTeX is opened.
       .publications {
         ol.bibliography li {
-          min-height: calc(100cqh / var(--rows));
+          min-height: var(--row-h);
           margin: 0;
           padding-top: $band;
           scroll-snap-align: start;
@@ -550,25 +553,25 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
   // Shorter windows show fewer rows, taller ones more.
   @media (min-width: 992px) and (max-height: 733px) {
     body.fit-screen {
-      --rows: 2;
+      --row-h: calc(100cqh / 2);
     }
   }
 
   @media (min-width: 992px) and (max-height: 480px) {
     body.fit-screen {
-      --rows: 1;
+      --row-h: calc(100cqh / 1);
     }
   }
 
   @media (min-width: 992px) and (max-aspect-ratio: 78/100), (min-width: 1344px) and (min-height: 1730px) {
     body.fit-screen {
-      --rows: 4;
+      --row-h: calc(100cqh / 4);
     }
   }
 
   @media (min-width: 992px) and (max-aspect-ratio: 62/100), (min-width: 1344px) and (min-height: 2170px) {
     body.fit-screen {
-      --rows: 5;
+      --row-h: calc(100cqh / 5);
     }
   }
 }
