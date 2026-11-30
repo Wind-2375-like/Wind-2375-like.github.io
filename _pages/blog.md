@@ -4,6 +4,7 @@ permalink: /blog/
 title: Blog
 nav: true
 nav_order: 2
+fit_screen: true
 pagination:
   enabled: true
   collection: posts
@@ -17,6 +18,13 @@ pagination:
 ---
 
 <div class="post">
+
+<header class="post-header blog-header">
+<h1 class="post-title">{{ page.title }} <span class="hint">scroll for more</span></h1>
+{% if page.pagination.enabled %}
+{% include pagination.liquid %}
+{% endif %}
+</header>
 
 <!-- {% assign blog_name_size = site.blog_name | size %}
 {% assign blog_description_size = site.blog_description | size %}
@@ -173,7 +181,7 @@ pagination:
 </div>
 
   <div class="col-sm-3">
-    <img class="card-img" src="{{post.thumbnail | relative_url}}" style="object-fit: cover; height: 90%" alt="image">
+    <img class="card-img post-thumb" src="{{post.thumbnail | relative_url}}" alt="">
   </div>
 </div>
 {% endif %}
@@ -182,9 +190,5 @@ pagination:
     {% endfor %}
 
   </ul>
-
-{% if page.pagination.enabled %}
-{% include pagination.liquid %}
-{% endif %}
 
 </div>

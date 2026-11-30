@@ -1,421 +1,574 @@
 /*******************************************************************************
- * Home page: intro row (bio | photo | news) and research tabs.
+ * Home page, and the row layout shared with the publications and news pages.
+ *
+ * One typeface, three sizes (name, section heading, text), two weights.
+ * Rows put the venue or date in a left column and the entry beside it.
  ******************************************************************************/
 
-$home-photo-col: 180px;
-$home-news-col: 230px;
+$label-col: 8.5rem;
+$photo: 8.58rem;
+$icon-size: 1.1rem;
+$cap-offset: 0.61rem;
+$baseline-offset: 0.39rem;
+$meta-color: #666666;
+
+// Everything on the site is sized in rem, so the root size scales the whole page in proportion.
+// Phones and tablets use the browser's default. On wider screens the root size is the window height
+// divided by the height of the home page (54.4rem, navbar to footer), so the whole page fits the
+// window with nothing cut off. It is also limited by the window width (the page is 56rem wide with
+// its padding), never goes below 13.5px, and stops growing at 24px.
+// If the home page gets longer or shorter, change 54.4 to its new height in rem.
+@media (min-width: 992px) {
+  html {
+    font-size: clamp(13.5px, min(calc(100vh / 54.4), calc(100vw / 56)), 24px);
+  }
+}
+
+// The theme pads the body by 56px for the fixed navbar; the navbar grows with the root size.
+body.fixed-top-nav {
+  padding-top: 3.5rem;
+}
+
+body {
+  font-family:
+    "Source Sans 3",
+    -apple-system,
+    "Segoe UI",
+    "Helvetica Neue",
+    Arial,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+// The MDB stylesheet sets bold text to weight 500 and headings to 300, which were made for Roboto.
+// This site uses only regular and bold. Links change color without a fade.
+strong,
+b {
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+}
+
+a {
+  transition: none;
+}
+
+.navbar .navbar-nav .nav-item .nav-link {
+  font-weight: 400;
+}
+
+.navbar .navbar-nav .nav-item.active > .nav-link {
+  font-weight: 700;
+}
+
+// The name in the navbar on inner pages: one weight, not bold first name and light surname.
+.navbar .navbar-brand.title {
+  font-weight: 700 !important;
+}
 
 // The theme's 3rem top margin is too much under a fixed navbar.
 body.fixed-top-nav .container[role="main"] {
   margin-top: 1rem !important;
 }
 
-.home {
-  .section-label {
-    font-size: 1.3rem;
-    font-weight: 400;
-    margin: 0 0 0.6rem;
+// Rows: label on the left, entry on the right. Used by papers and news.
 
-    a {
-      color: inherit;
-
-      &:hover {
-        color: var(--global-theme-color);
-        text-decoration: none;
-      }
-    }
-  }
-}
-
-// Intro row
-
-.intro {
+.row-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) $home-photo-col $home-news-col;
-  column-gap: 28px;
-  transition: grid-template-columns 0.25s ease;
+  grid-template-columns: $label-col minmax(0, 1fr);
+  column-gap: 1.25rem;
 }
 
-.intro-header {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  column-gap: 16px;
-  margin-bottom: 0.6rem;
+.row-label {
+  color: $meta-color;
+  text-wrap: balance;
 
-  .post-title {
-    margin: 0;
-    font-size: 2.3rem;
-    line-height: 1.15;
-  }
-
-  .native-name {
-    font-size: 1.3rem;
-    font-weight: 300;
-  }
-}
-
-.cv-link {
-  display: inline-block;
-  padding: 2px 12px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--global-text-color);
-  border: 1px solid var(--global-text-color);
-  border-radius: 3px;
-
-  &:hover {
-    color: var(--global-theme-color);
-    border-color: var(--global-theme-color);
-    text-decoration: none;
-  }
-}
-
-.intro-text {
-  p {
-    font-size: 0.97rem;
-    line-height: 1.5;
-    margin-bottom: 0.5rem;
-  }
-
-  p.looking {
-    font-weight: 500;
-    margin-bottom: 0;
-  }
-}
-
-.intro-photo {
-  padding-top: 0.3rem;
-  text-align: center;
-
-  .profile-img {
+  .award {
     display: block;
-    width: $home-photo-col;
-    height: $home-photo-col;
-    margin: 0 auto 14px;
-    object-fit: cover;
-    object-position: 50% 25%;
-    border-radius: 50%;
+    color: $meta-color;
   }
 }
 
-.intro-contact {
-  margin-top: 16px;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--global-text-color-light);
-
-  span,
-  a {
-    display: block;
+@media (max-width: 575.98px) {
+  .row-item {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  span {
-    color: var(--global-text-color-light);
-  }
+  .row-label .award {
+    display: inline;
 
-  a {
-    color: var(--global-text-color);
-    word-break: break-all;
-
-    &:hover {
-      color: var(--global-theme-color);
-      text-decoration: none;
+    &::before {
+      content: ", ";
     }
   }
 }
 
-.intro-social {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px 13px;
-  font-size: 1.3rem;
+// Home
 
-  a {
-    color: var(--global-text-color);
-
-    &:hover {
-      color: var(--global-theme-color);
-      text-decoration: none;
-    }
-  }
-}
-
-// News: borderless and scrollable; the column takes the height of the bio.
-
-.intro-news {
-  position: relative;
-  min-height: 240px;
-  padding-top: 0.45rem;
-
-  .news-scroll {
-    position: absolute;
-    top: 2.9rem;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    overflow-y: auto;
-    padding-right: 8px;
-    scrollbar-width: thin;
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
-
-    &.at-end {
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-  }
-}
-
-.news-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.news-fold,
-.news-unfold {
-  padding: 0;
-  font: inherit;
-  color: var(--global-text-color-light);
-  background: none;
-  border: 0;
-  cursor: pointer;
-
-  &:hover {
-    color: var(--global-theme-color);
+.home {
+  h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+    font-weight: 700;
   }
 
-  &:focus {
-    outline: none;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--global-theme-color);
-    outline-offset: 2px;
-  }
-}
-
-.news-fold {
-  padding: 0 4px;
-  font-size: 1.6rem;
-  line-height: 1;
-}
-
-.news-unfold {
-  display: none;
-}
-
-// Folded: the News column shrinks to a thin strip on the right, and the bio and photo take the space.
-@media (min-width: 992px) {
-  .intro.news-folded {
-    grid-template-columns: minmax(0, 1fr) $home-photo-col 30px;
-
-    .news-head,
-    .news-scroll {
-      display: none;
-    }
-
-    .news-unfold {
-      position: absolute;
-      top: 0.45rem;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding-top: 0.2rem;
-      font-size: 1.6rem;
-      line-height: 1;
-      border-left: 1px solid var(--global-divider-color);
-    }
-
-    .news-unfold-label {
-      writing-mode: vertical-rl;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-  }
-}
-
-@media (max-width: 991.98px) {
-  .news-fold {
+  // On the home page a paper is title, authors, and the main links; the rest is one click away.
+  .pub .tldr,
+  .pub .links .more {
     display: none;
   }
 }
 
-.news-list {
-  list-style: none;
-  margin: 0;
+.home-section {
+  margin-top: 1.5rem;
+}
+
+.section-note {
+  margin: 0 0 1rem;
+  color: $meta-color;
+}
+
+.research-list + .section-note {
+  margin: 0.3rem 0 0;
+}
+
+// News on the home page: every item, in a box that scrolls. No border and no scrollbar.
+// The box is exactly five lines tall and the items have no gaps, so it always shows whole lines;
+// scrolling settles on the start of an item.
+.news-scroll {
+  height: 7.5em; // 5 lines at line-height 1.5
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .news-list li {
+    margin-bottom: 0;
+    scroll-snap-align: start;
+  }
+}
+
+// "scroll for more" beside a heading, in the text size and weight.
+.hint {
+  margin-left: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: $meta-color;
+}
+
+// The Chinese name is set in "Yiyang Hand": a font with just the three characters of the name,
+// traced from my own handwriting (_fonts.scss). It is ordinary text, so it selects, copies and
+// scales like the rest of the title.
+.native-name {
+  margin-left: 0.3em;
+  font-family: "Yiyang Hand", "Kaiti SC", STKaiti, KaiTi, serif;
+  font-weight: 400;
+}
+
+// The handwritten strokes reach above and below the line, outside the selection box. Keep the whole
+// title dark on a light tint when selected, so those parts do not turn white on the page and the
+// English and Chinese halves look the same.
+.intro .post-title::selection,
+.intro .post-title .native-name::selection {
+  color: var(--global-text-color);
+  background: rgba(0, 54, 159, 0.2);
+}
+
+// Top of the home page: name and bio on the left; photo with the link icons under it on the right.
+// The right column lines up with the text optically: the top of the photo sits at the top of the
+// capital letters in the name, and the bottom of the icons sits on the baseline of the last line.
+// The text sets the height; the photo fills what is left above the icons. $photo is the width that
+// gives the picture its own shape at that height, so it is not cropped; if the text ever wraps to a
+// different height, the photo crops slightly at the sides instead of stretching.
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) $photo;
+  column-gap: 2.5rem;
+  align-items: stretch;
+
+  .post-title {
+    margin: 0 0 0.85rem;
+    font-size: 2.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  // Optional line under the name (front matter `greeting`); pulled up close to it.
+  .greeting {
+    margin: -0.55rem 0 0.75rem;
+  }
+}
+
+.intro-text p {
+  margin-bottom: 0.6rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// 0.61rem: from the top of the name's line to the top of its capitals (Source Sans 3 at 2.125rem,
+// line-height 1.2). 0.39rem: from the baseline of the last text line to the bottom of its line
+// (1.0625rem, line-height 1.5). Change these if the name or text size changes.
+.intro-side {
+  display: flex;
+  flex-direction: column;
+  padding: $cap-offset 0 $baseline-offset;
+}
+
+// The image is positioned inside the box, so the photo never makes the row taller than the text.
+.photo-box {
+  position: relative;
+  flex: 1 1 0;
+
+  .profile-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 3px;
+  }
+}
+
+// Link icons, spread across the width of the photo.
+.intro-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 0.5rem 0 0;
   padding: 0;
+  list-style: none;
+  font-size: $icon-size;
+  line-height: 1;
+
+  a {
+    display: block;
+    color: var(--global-text-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+
+  i {
+    display: block;
+  }
+}
+
+.research-list {
+  margin: 0;
+  padding-left: 1.2rem;
 
   li {
-    margin-bottom: 0.85rem;
-  }
-
-  time {
-    display: block;
-    margin-bottom: 1px;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--global-text-color-light);
-  }
-
-  .news-text {
-    font-size: 0.875rem;
-    line-height: 1.45;
+    margin-bottom: 0.2rem;
   }
 }
 
-// Research tabs
+// News is a plain bulleted list, date first, like the research lines above it.
+.news-list {
+  margin: 0;
+  padding-left: 1.2rem;
 
-.research {
-  margin-top: 0.9rem;
-
-  > .section-label {
-    margin-bottom: 0.35rem;
+  li {
+    margin-bottom: 0.2rem;
   }
 }
 
-.rtabs {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  border-bottom: 1px solid var(--global-divider-color);
-}
-
-.rtab {
-  margin-bottom: -1px;
-  padding: 0.45rem 0.5rem 0.4rem;
-  font: inherit;
-  font-size: 1.02rem;
-  font-weight: 500;
-  line-height: 1.3;
-  text-align: center;
-  color: var(--global-text-color-light);
-  background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-
-  &:hover {
-    color: var(--global-text-color);
-  }
-
-  &.active {
-    color: var(--global-text-color);
-    border-bottom-color: var(--global-theme-color);
-  }
-
-  &:focus {
-    outline: none;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--global-theme-color);
-    outline-offset: -2px;
-  }
-}
-
-.rblock {
-  margin-top: 0.7rem;
-  padding: 0.85rem 1.4rem 0.75rem;
-  background-color: #f6f6f6;
-  border-radius: 3px;
-
-  .rblock-title {
-    margin: 0 0 0.35rem;
-    font-size: 1.12rem;
-    font-weight: 500;
-  }
-
-  .rblock-body p {
-    margin-bottom: 0.4rem;
-    font-size: 0.95rem;
-    line-height: 1.55;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-  }
-}
-
-.rblock-jump {
-  display: inline-block;
-  margin-top: 0.35rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-// Small uppercase labels: "Featured work", and the paper groups on Publications / All Papers.
-.featured-label {
-  margin-bottom: 0.9rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--global-text-color-light);
-}
-
-.publications .pub-group-label {
-  margin-top: 2.25rem;
-}
-
-.featured {
-  margin-top: 1.5rem;
-  scroll-margin-top: 72px;
-
-  .pub-ongoing {
-    margin-bottom: 1.75rem;
-  }
-}
-
-// Tablet: bio and photo side by side, news below.
-@media (max-width: 991.98px) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr) $home-photo-col;
-    row-gap: 1.5rem;
-  }
-
-  .intro-news {
-    grid-column: 1 / -1;
-    min-height: 0;
-
-    .news-scroll {
-      position: static;
-      max-height: 300px;
-    }
-  }
-}
-
-// Phone: one column, photo first, tabs in a 2x2 grid.
+// Phone: one column; photo in its own shape with the icons under it, then the text.
 @media (max-width: 575.98px) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
-  }
+    row-gap: 1rem;
 
-  .intro-photo {
-    order: -1;
-
-    .profile-img {
-      width: 140px;
-      height: 140px;
+    .post-title {
+      font-size: 1.75rem;
     }
   }
 
-  .intro-header .post-title {
-    font-size: 2rem;
+  .intro-side {
+    order: -1;
+    width: 9.5rem;
+    padding: 0;
   }
 
-  .rblock {
-    padding: 1rem 1.1rem 0.9rem;
+  .photo-box {
+    flex: none;
+    aspect-ratio: 460 / 506;
+  }
+
+  // The icons are above the text here, so the first section needs its usual space.
+  .intro + .home-section {
+    margin-top: 1.5rem;
+  }
+}
+
+// A shorter footer: the theme gives it 3rem above and 40px of padding on each side.
+footer.sticky-bottom {
+  margin-top: 1.5rem !important;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+// Page titles (Publications, News, CV, blog posts) match the name on the home page.
+
+.post-header .post-title {
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.post-description {
+  margin-bottom: 1.5rem;
+  font-size: inherit;
+  color: $meta-color;
+}
+
+/*******************************************************************************
+ * One screen per page (windows 992px and wider).
+ *
+ * The footer sits at the bottom of the window on every page. Pages with `fit_screen: true` in
+ * their front matter (Publications, Blog, CV) are exactly one window tall: the list scrolls inside
+ * the page, in rows that divide its height evenly, so a row is never cut off at the bottom.
+ * Scrolling settles on the start of a row. `--rows` is how many rows show at once.
+ * Phones and tablets keep the ordinary scrolling page.
+ ******************************************************************************/
+
+$band: 1.6rem; // space above each paper; holds the group heading on the first paper of a group
+
+// Blog thumbnails show the whole picture on every screen.
+.post-list .post-thumb {
+  object-fit: contain;
+}
+
+// No rule between blog posts.
+.post-list li {
+  border-bottom: 0;
+}
+
+.blog-header .pagination {
+  margin: 0;
+}
+
+// Blog page numbers as plain text links.
+.pagination .page-item {
+  .page-link {
+    padding: 0 0.45rem;
+    border: 0;
+    background: none;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    box-shadow: none;
+  }
+
+  // The current page is bold; the theme's white box and shadow are removed.
+  &.active .page-link,
+  &.active .page-link:hover {
+    color: var(--global-text-color) !important;
+    background: none !important;
+    box-shadow: none !important;
+    font-weight: 700;
+  }
+
+  &.disabled .page-link {
+    color: $meta-color;
+    opacity: 0.6;
+  }
+}
+
+@media (min-width: 992px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  body > .container[role="main"] {
+    flex: 1 0 auto;
+    width: 100%;
+  }
+
+  // In this layout the footer's margin no longer merges with the margin of the text above it.
+  body > footer.sticky-bottom {
+    flex: none;
+    margin-top: 0.5rem !important;
+  }
+
+  .blog-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  // The page itself scrolls here, so the reminder is not needed.
+  .post-header .hint {
+    display: none;
+  }
+}
+
+@supports (container-type: size) {
+  @media (min-width: 992px) {
+    body.fit-screen {
+      --rows: 3;
+      height: 100vh;
+      height: 100dvh;
+
+      > .container[role="main"],
+      .post,
+      .post > article,
+      .cv {
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        min-height: 0;
+      }
+
+      // Less space under the page's opening lines, so three rows fit below them.
+      .post-description {
+        margin-bottom: 0.4rem;
+      }
+
+      .post > article > p {
+        margin-bottom: 0.6rem;
+      }
+
+      // CV: the PDF viewer fills the page down to the footer.
+      .cv {
+        margin-bottom: 0;
+
+        iframe {
+          flex: 1 1 0;
+          min-height: 0;
+        }
+      }
+
+      .post-list,
+      .publications {
+        flex: 1 1 0;
+        min-height: 0;
+        margin: 0;
+        overflow-y: auto;
+        container-type: size;
+        scroll-snap-type: y mandatory;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+      }
+
+      // Blog: each row is one post, its text beside the whole thumbnail.
+      .post-list li {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: calc(100cqh / var(--rows));
+        padding: 0.75rem 0;
+        overflow: hidden;
+        scroll-snap-align: start;
+
+        > .row {
+          flex: 1 1 0;
+          align-items: center;
+          min-height: 0;
+        }
+
+        .col-sm-3 {
+          height: 100%;
+        }
+
+        .post-thumb {
+          width: 100%;
+          height: 100%;
+        }
+
+        h3 {
+          display: -webkit-box;
+          margin: 0 0 0.4rem;
+          overflow: hidden;
+          font-size: 1.5rem;
+          line-height: 1.25;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 3;
+        }
+
+        h3 + p {
+          display: -webkit-box;
+          margin: 0 0 0.5rem;
+          overflow: hidden;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+        }
+
+        .post-tags {
+          margin: 0;
+        }
+      }
+
+      // Publications: each row is one paper. A row can grow when its abstract or BibTeX is opened.
+      .publications {
+        ol.bibliography li {
+          min-height: calc(100cqh / var(--rows));
+          margin: 0;
+          padding-top: $band;
+          scroll-snap-align: start;
+        }
+
+        .pub-group-label {
+          height: 0;
+          margin: 0;
+          line-height: $band;
+        }
+      }
+    }
+  }
+
+  // Shorter windows show fewer rows, taller ones more.
+  @media (min-width: 992px) and (max-height: 733px) {
+    body.fit-screen {
+      --rows: 2;
+    }
+  }
+
+  @media (min-width: 992px) and (max-height: 480px) {
+    body.fit-screen {
+      --rows: 1;
+    }
+  }
+
+  @media (min-width: 992px) and (max-aspect-ratio: 78/100), (min-width: 1344px) and (min-height: 1730px) {
+    body.fit-screen {
+      --rows: 4;
+    }
+  }
+
+  @media (min-width: 992px) and (max-aspect-ratio: 62/100), (min-width: 1344px) and (min-height: 2170px) {
+    body.fit-screen {
+      --rows: 5;
+    }
   }
 }

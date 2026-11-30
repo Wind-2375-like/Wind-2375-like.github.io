@@ -10,14 +10,12 @@
     <ul class="news-list">
       {% for item in news limit: news_limit %}
         <li>
-          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
-          <div class="news-text">
-            {% if item.inline %}
-              {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
-            {% else %}
-              <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-            {% endif %}
-          </div>
+          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-m/%Y' }}</time>:
+          {% if item.inline %}
+            {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+          {% else %}
+            <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% endif %}
         </li>
       {% endfor %}
     </ul>

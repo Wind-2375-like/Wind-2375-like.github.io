@@ -1,6 +1,6 @@
 <div class="publications">
-  <h4 class="featured-label">First or co-first author</h4>
+  <h2 class="pub-group-label">First or co-first author</h2>
   {% bibliography --group_by none --query @*[lead=true] %}
-  <h4 class="featured-label pub-group-label">Co-author</h4>
+  <h2 class="pub-group-label">Co-author</h2>
   {% bibliography --group_by none --query @*[lead=false] %}
 </div>

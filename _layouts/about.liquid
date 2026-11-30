@@ -3,120 +3,101 @@ layout: default
 ---
 <div class="post home">
   <section class="intro">
-    <div class="intro-bio">
-      <header class="intro-header">
-        <h1 class="post-title">
-          <span class="font-weight-bold">{{ site.first_name }}</span>
-          {{ site.last_name }}
-          {% if page.native_name -%}
-            <span class="native-name">({{ page.native_name }})</span>
-          {%- endif %}
-        </h1>
-        {% if page.cv_pdf %}
-          <a class="cv-link" href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}">CV</a>
-        {% endif %}
-      </header>
+    <div class="intro-main">
+      <h1 class="post-title">
+        {{ site.first_name }}
+        {{ site.last_name }}
+        {% if page.native_name -%}
+          <span class="native-name" lang="zh">{{ page.native_name }}</span>
+        {%- endif %}
+      </h1>
+      {% if page.greeting %}
+        <p class="greeting">{{ page.greeting }}</p>
+      {% endif %}
       <div class="intro-text">{{ content }}</div>
     </div>
 
-    {% if page.profile %}
-      <div class="intro-photo">
-        {% if page.profile.image %}
+    <div class="intro-side">
+      {% if page.profile.image %}
+        <div class="photo-box">
           <img
             class="profile-img"
             src="{{ page.profile.image | prepend: 'assets/img/' | relative_url | bust_file_cache }}"
             alt="Photo of {{ site.first_name }} {{ site.last_name }}"
-            width="180"
-            height="180"
+            width="460"
+            height="506"
           >
-        {% endif %}
-        {% if page.social %}
-          <div class="intro-social">{% include social.liquid %}</div>
-        {% endif %}
-        {% if page.profile.contact %}
-          <div class="intro-contact">
-            {% for line in page.profile.contact -%}
-              <span>{{ line }}</span>
-            {%- endfor %}
-            <a href="mailto:{{ site.email | encode_email }}">{{ site.email }}</a>
-          </div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    {% if page.news and site.announcements.enabled %}
-      <aside class="intro-news" aria-label="News">
-        <div class="news-head">
-          <h2 class="section-label">
-            <a href="{{ '/news/' | relative_url }}">News</a>
-          </h2>
-          <button class="news-fold" type="button" aria-expanded="true" aria-controls="news-scroll" title="Hide news">
-            <span aria-hidden="true">&rsaquo;</span><span class="sr-only">Hide news</span>
-          </button>
         </div>
-        <div class="news-scroll" id="news-scroll" tabindex="0">
-          {% include news.liquid limit=true %}
-        </div>
-        <!-- Shown only while the column is folded: a thin strip on the right that brings it back -->
-        <button class="news-unfold" type="button" aria-controls="news-scroll" title="Show news">
-          <span aria-hidden="true">&lsaquo;</span><span class="news-unfold-label">News</span>
-        </button>
-      </aside>
-    {% endif %}
+      {% endif %}
+      <ul class="intro-links">
+        <li>
+          <a href="mailto:{{ site.email | encode_email }}" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </li>
+        {% if page.cv_pdf %}
+          <li>
+            <a href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}" title="CV" aria-label="CV"><i class="ai ai-cv"></i></a>
+          </li>
+        {% endif %}
+        {% if site.scholar_userid %}
+          <li>
+            <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" title="Google Scholar" aria-label="Google Scholar">
+              <i class="ai ai-google-scholar"></i>
+            </a>
+          </li>
+        {% endif %}
+        {% if site.github_username %}
+          <li>
+            <a href="https://github.com/{{ site.github_username }}" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          </li>
+        {% endif %}
+        {% if site.linkedin_username %}
+          <li>
+            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin"></i>
+            </a>
+          </li>
+        {% endif %}
+        {% if site.x_username %}
+          <li>
+            <a href="https://x.com/{{ site.x_username }}" title="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
   </section>
 
   {% if page.research %}
     {% include research.liquid %}
   {% endif %}
 
+  {% if page.papers %}
+    <section class="home-section" id="papers">
+      <h2>Papers</h2>
+      <p class="section-note">
+        First or co-first author; the rest are on the <a href="{{ '/publications/' | relative_url }}">publications page</a>. * equal contribution.
+      </p>
+      <div class="publications">{% bibliography --group_by none --query @*[lead=true] %}</div>
+    </section>
+  {% endif %}
+
+  {% if page.news and site.announcements.enabled %}
+    <section class="home-section" id="news">
+      <h2>News <span class="hint">scroll for more</span></h2>
+      <div class="news-scroll" tabindex="0" role="region" aria-label="News">{% include news.liquid %}</div>
+    </section>
+  {% endif %}
+
+  {% if page.acknowledgements %}
+    <section class="home-section" id="acknowledgements">
+      <h2>Acknowledgements</h2>
+      {{ page.acknowledgements | markdownify }}
+    </section>
+  {% endif %}
+
   {% if page.latest_posts %}
-    <h2 class="section-label">
-      <a href="{{ '/blog/' | relative_url }}">Latest Posts</a>
-    </h2>
-    {% include latest_posts.liquid %}
+    <section class="home-section">
+      <h2><a href="{{ '/blog/' | relative_url }}">Latest posts</a></h2>
+      {% include latest_posts.liquid %}
+    </section>
   {% endif %}
 </div>
-
-<script>
-  (function () {
-    var intro = document.querySelector('.intro');
-    var box = document.querySelector('.news-scroll');
-    if (!intro || !box) return;
-
-    // Fade the bottom of the news list only while there is more to scroll.
-    function updateFade() {
-      box.classList.toggle('at-end', box.scrollTop + box.clientHeight >= box.scrollHeight - 4);
-    }
-    box.addEventListener('scroll', updateFade, { passive: true });
-    window.addEventListener('resize', updateFade);
-
-    // Fold the whole News column to the right; the bio and photo widen to fill the space.
-    var fold = intro.querySelector('.news-fold');
-    var unfold = intro.querySelector('.news-unfold');
-    function setFolded(folded, remember) {
-      intro.classList.toggle('news-folded', folded);
-      fold.setAttribute('aria-expanded', folded ? 'false' : 'true');
-      unfold.setAttribute('aria-expanded', folded ? 'false' : 'true');
-      if (remember) {
-        try {
-          localStorage.setItem('newsFolded', folded ? '1' : '0');
-        } catch (e) {}
-      }
-      updateFade();
-    }
-    // Keep keyboard focus on the visible toggle (detail is 0 for keyboard-activated clicks).
-    fold.addEventListener('click', function (e) {
-      setFolded(true, true);
-      if (e.detail === 0) unfold.focus();
-    });
-    unfold.addEventListener('click', function (e) {
-      setFolded(false, true);
-      if (e.detail === 0) fold.focus();
-    });
-    var saved = null;
-    try {
-      saved = localStorage.getItem('newsFolded');
-    } catch (e) {}
-    setFolded(saved === '1', false);
-  })();
-</script>
