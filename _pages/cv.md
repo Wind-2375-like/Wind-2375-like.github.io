@@ -11,7 +11,10 @@ description: Last updated November 2026.
 
 <p><a href="../assets/pdf/Yiyang_Feng.pdf">Download the PDF</a></p>
 
-<!-- The PDF opens with one whole page fitted to the height of the frame: view=FitV is read by Chrome
-     and Edge, zoom=page-fit by Firefox; navpanes=0 keeps the thumbnail sidebar closed. The frame itself
-     fills the window down to the footer. -->
-<iframe src="../assets/pdf/Yiyang_Feng.pdf#page=1&view=FitV&zoom=page-fit&navpanes=0" title="CV of Yiyang Feng" width="100%" height="900" frameborder="no" border="0" marginwidth="0" marginheight="0"></iframe>
+<!-- The pages of the PDF are drawn by assets/js/cv-pdf.js (pdf.js, from jsDelivr) on the site's own
+     background, one whole page at a time on wide windows. Without JavaScript, or if pdf.js cannot be
+     loaded, the browser's own PDF viewer shows it instead: view=FitV is read by Chrome and Edge,
+     zoom=page-fit by Firefox, and navpanes=0 keeps the thumbnail sidebar closed. -->
+<div class="cv-pages" data-pdf="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}" data-pdfjs="https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/" aria-label="CV of Yiyang Feng">
+<noscript><iframe src="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}#page=1&view=FitV&zoom=page-fit&navpanes=0" title="CV of Yiyang Feng" width="100%" height="900" frameborder="no" border="0" marginwidth="0" marginheight="0"></iframe></noscript>
+</div>

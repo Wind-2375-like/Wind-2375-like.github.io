@@ -50,6 +50,15 @@
     <!-- Footer -->
     {% include footer.liquid %}
 
+    <!-- Publications and Blog: entries that fit whole (see "One screen per page" in _home.scss) -->
+    {% if page.fit_screen %}
+      <script src="{{ '/assets/js/fit-screen.js' | relative_url | bust_file_cache }}"></script>
+    {% endif %}
+    <!-- CV: the PDF's pages drawn on the site's background -->
+    {% if page.cv_pdf %}
+      <script src="{{ '/assets/js/cv-pdf.js' | relative_url | bust_file_cache }}"></script>
+    {% endif %}
+
     <!-- JavaScripts -->
     {% include scripts/jquery.liquid %}
     {% include scripts/bootstrap.liquid %}

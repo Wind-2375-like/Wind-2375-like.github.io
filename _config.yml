@@ -258,7 +258,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt"]
+  exclude: ["robots.txt", "assets/js/cv-pdf.js"] # cv-pdf.js uses import(), which the minifier may not parse
   uglifier_args:
     harmony: true
 

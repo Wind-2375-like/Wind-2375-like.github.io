@@ -347,13 +347,15 @@ footer.sticky-bottom {
  * One screen per page (windows 992px and wider).
  *
  * The footer sits at the bottom of the window on every page. Pages with `fit_screen: true` in
- * their front matter (Publications, Blog, CV) are exactly one window tall: the list scrolls inside
- * the page, in rows that divide its height evenly, so a row is never cut off at the bottom.
- * Scrolling settles on the start of a row. `--row-h` is the height of one row.
+ * their front matter (Publications, Blog, CV) are exactly one window tall, and the list scrolls
+ * inside the page. Papers and posts keep their own height with the same space between any two of
+ * them, on both pages. assets/js/fit-screen.js hides a paper or post that does not fit whole at
+ * the bottom, so nothing shows cut off, and scrolling settles on the start of one.
  * Phones and tablets keep the ordinary scrolling page.
  ******************************************************************************/
 
-$band: 1.6rem; // space above each paper; holds the group heading on the first paper of a group
+$entry-gap: 1.75rem; // between two papers or two posts
+$label-gap: 0.5rem; // under a group heading ("First or co-first author", "Co-author")
 
 // Blog thumbnails show the whole picture on every screen.
 .post-list .post-thumb {
@@ -395,6 +397,35 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
   }
 }
 
+// CV: the PDF's pages, drawn by assets/js/cv-pdf.js on the page's own background.
+.cv-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cv-page {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 612 / 792;
+  flex: none;
+  background: #fff;
+  outline: 1px solid rgba(88, 110, 117, 0.25);
+  outline-offset: -1px;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cv-link {
+    position: absolute;
+    z-index: 2;
+  }
+}
+
 @media (min-width: 992px) {
   body {
     display: flex;
@@ -432,10 +463,6 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
 @supports (container-type: size) {
   @media (min-width: 992px) {
     body.fit-screen {
-      // The height of one row: the list's height divided by the number of rows shown at once.
-      // Written with a plain number: the production CSS minifier (jekyll-minifier) rewrites
-      // var(--name) inside calc() as "var( - - name)", which browsers reject.
-      --row-h: calc(100cqh / 3);
       height: 100vh;
       height: 100dvh;
 
@@ -449,7 +476,7 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
         min-height: 0;
       }
 
-      // Less space under the page's opening lines, so three rows fit below them.
+      // Less space under the page's opening lines, so more of the list fits below them.
       .post-description {
         margin-bottom: 0.4rem;
       }
@@ -458,7 +485,7 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
         margin-bottom: 0.6rem;
       }
 
-      // CV: the PDF viewer fills the page down to the footer.
+      // CV: the frame fills the page down to the footer.
       .cv {
         margin-bottom: 0;
 
@@ -469,7 +496,8 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
       }
 
       .post-list,
-      .publications {
+      .publications,
+      .cv-pages {
         flex: 1 1 0;
         min-height: 0;
         margin: 0;
@@ -484,29 +512,35 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
         }
       }
 
-      // Blog: each row is one post, its text beside the whole thumbnail.
+      // CV: one whole page at a time, as tall as the space above the footer.
+      .cv-pages {
+        align-items: stretch;
+      }
+
+      .cv-page {
+        width: auto;
+        height: 100cqh;
+        margin: 0 auto;
+        scroll-snap-align: start;
+      }
+
+      // Blog: each post is its text beside the whole thumbnail.
       .post-list li {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        height: var(--row-h);
-        padding: 0.75rem 0;
-        overflow: hidden;
+        padding: 0 0 $entry-gap;
         scroll-snap-align: start;
 
-        > .row {
-          flex: 1 1 0;
-          align-items: center;
-          min-height: 0;
+        &:last-child {
+          padding-bottom: 0;
         }
 
-        .col-sm-3 {
-          height: 100%;
+        > .row {
+          align-items: center;
         }
 
         .post-thumb {
+          display: block;
           width: 100%;
-          height: 100%;
+          max-height: 7rem;
         }
 
         h3 {
@@ -532,46 +566,31 @@ $band: 1.6rem; // space above each paper; holds the group heading on the first p
         }
       }
 
-      // Publications: each row is one paper. A row can grow when its abstract or BibTeX is opened.
+      // Publications: a group heading stays with the first paper under it.
       .publications {
-        ol.bibliography li {
-          min-height: var(--row-h);
+        ol.bibliography {
           margin: 0;
-          padding-top: $band;
+        }
+
+        ol.bibliography li {
+          margin: 0;
+          padding: 0 0 $entry-gap;
           scroll-snap-align: start;
         }
 
+        ol.bibliography li:first-child {
+          scroll-snap-align: none;
+        }
+
+        ol.bibliography:last-child li:last-child {
+          padding-bottom: 0;
+        }
+
         .pub-group-label {
-          height: 0;
-          margin: 0;
-          line-height: $band;
+          margin: 0 0 $label-gap;
+          scroll-snap-align: start;
         }
       }
-    }
-  }
-
-  // Shorter windows show fewer rows, taller ones more.
-  @media (min-width: 992px) and (max-height: 733px) {
-    body.fit-screen {
-      --row-h: calc(100cqh / 2);
-    }
-  }
-
-  @media (min-width: 992px) and (max-height: 480px) {
-    body.fit-screen {
-      --row-h: calc(100cqh / 1);
-    }
-  }
-
-  @media (min-width: 992px) and (max-aspect-ratio: 78/100), (min-width: 1344px) and (min-height: 1730px) {
-    body.fit-screen {
-      --row-h: calc(100cqh / 4);
-    }
-  }
-
-  @media (min-width: 992px) and (max-aspect-ratio: 62/100), (min-width: 1344px) and (min-height: 2170px) {
-    body.fit-screen {
-      --row-h: calc(100cqh / 5);
     }
   }
 }
